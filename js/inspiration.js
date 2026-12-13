@@ -38,7 +38,7 @@
 
   function show(i, push) {
     cur = i; var v = V[i], lived = load().indexOf(v.n) > -1;
-    card.hidden = false; $("ins-intro").hidden = true; $("ins-list").hidden = true; $("ins-main").hidden = false;
+    card.hidden = false; $("ins-list").hidden = true; $("ins-main").hidden = false;
     card.style.setProperty("--c", COLS[i % COLS.length]);
     $("ins-badge").innerHTML = badge(i);
     $("ins-name").textContent = v.n;
