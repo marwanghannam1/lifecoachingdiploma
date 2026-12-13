@@ -1,4 +1,4 @@
-// lifecoachingdiploma.com/inspiration: "Click To Be Inspired" picks one of the 62 Module 1 values at random and shows
+// lifecoachingdiploma.com/inspiration: "Click To Be Inspired" picks one of the 61 Module 1 values at random and shows
 // 5 ways to live it today. Ticks ("I lived this value for a day") are kept on this device only.
 (function () {
   var V = window.LCD_VALUES || [], AREAS = window.LCD_AREAS || [];
@@ -27,11 +27,11 @@
       '<circle cx="130" cy="130" r="74" fill="rgba(0,0,0,.18)"/>' +
       '<text x="130" y="104" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="800" letter-spacing="2" fill="#fbe9b8">VALUE</text>' +
       '<text x="130" y="' + (139 + fs * 0.25).toFixed(0) + '" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-size="' + fs + '" font-weight="800" fill="#fff">' + esc(v.n) + "</text>" +
-      '<text x="130" y="176" text-anchor="middle" font-family="Figtree, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2" fill="#fbe9b8">LIFE COACHING DIPLOMA</text></svg>';
+      '<text text-anchor="middle" font-family="Figtree, sans-serif" font-size="9" font-weight="700" letter-spacing="1.1" fill="#fbe9b8"><tspan x="130" y="168">LIFE COACHING</tspan><tspan x="130" y="180">DIPLOMA</tspan></text></svg>';
   }
 
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""); }
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; } }
+  function load() { var a; try { a = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { a = []; } return a.filter(function (n) { return V.some(function (v) { return v.n === n; }); }); }
   function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
 
   function count() { $("ins-count").textContent = load().length; $("il-count").textContent = load().length; }
