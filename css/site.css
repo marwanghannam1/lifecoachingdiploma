@@ -450,3 +450,14 @@ section.alt { background: var(--sky); }
 @media (min-width: 64rem) and (max-width: 79.99rem) { .brand small { display: none; } .tabs a { padding: 0 7px; font-size: .88rem; } }
 .brand > svg, .brand > img { flex: none; }
 @media (min-width: 64rem) and (max-width: 79.99rem) { .tabs a { padding: 0 6px; font-size: .86rem; } .brand b { font-size: 1rem; } .tabs a::before { width: 7px; height: 7px; } }
+
+.ins-top { text-align: center; }
+.ins-tickrow { justify-content: center; }
+.ins-badge { width: min(62vw, 240px); aspect-ratio: 1; margin: 10px auto 0; filter: drop-shadow(0 14px 22px rgba(27,31,75,.28)); }
+.ins-badge svg { width: 100%; height: 100%; display: block; }
+.ins-card.shuffling .ins-badge { transform: scale(.94); opacity: .85; }
+.ins-card.pop .ins-badge { animation: insLand .5s cubic-bezier(.2,1.4,.4,1); }
+@keyframes insLand { from { transform: scale(.6) rotate(-12deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ins-card.pop .ins-badge { animation: none; } }
+@media (min-width: 48rem) { .ins-badge { width: 260px; } }
+.lcd-confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
