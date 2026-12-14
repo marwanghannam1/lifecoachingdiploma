@@ -142,7 +142,7 @@
 
   // the full list of values at the bottom opens any value
   Array.prototype.forEach.call(document.querySelectorAll("[data-vi]"), function (b) {
-    b.addEventListener("click", function () { show(+b.getAttribute("data-vi")); card.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    b.addEventListener("click", function () { var d = b.closest("details"); if (d) d.open = false; show(+b.getAttribute("data-vi")); card.scrollIntoView({ behavior: "smooth", block: "start" }); });
   });
 
   count();
