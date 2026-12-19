@@ -470,3 +470,12 @@ section.alt { background: var(--sky); }
 @media (prefers-reduced-motion: reduce) { .ins-card.pop .ins-badge { animation: none; } }
 @media (min-width: 48rem) { .ins-badge { width: 260px; } }
 .lcd-confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+
+/* /live-training after registration closed (19 Dec 2026) */
+.lt-closedbar { background: #b42318; color: #fff; text-align: center; font-weight: 800; padding: 10px 16px; line-height: 1.4; }
+.lt-closedbar a { color: #fff; text-decoration: underline; white-space: nowrap; }
+.lt-closed { margin: 18px 0 10px; text-align: center; font-weight: 900; font-size: 1.15rem; color: #b42318; }
+.lt-cta.wa { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.lt-sticky .btn.wa { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.lt-sticky .btn.wa, .lt-sticky .btn.wa:hover { background: var(--wa); border-color: var(--wa); color: #06270f; }
+.lt-card .lt-cta.wa, .lt-stackbox .lt-cta.wa, .lt-final .lt-cta.wa { background: var(--wa); border-color: var(--wa); color: #06270f; }
