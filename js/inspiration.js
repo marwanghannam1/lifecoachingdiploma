@@ -1,4 +1,4 @@
-// lifecoachingdiploma.com/go (was /inspiration): "Click To Be Inspired" picks one of the 57 Module 1 values at random and shows
+// lifecoachingdiploma.com/go (was /inspiration): "Click To Be Inspired" picks one of the 58 Module 1 values at random and shows
 // 5 ways to live it today. Ticks ("I lived this value for a day") are kept on this device only.
 (function () {
   var V = window.LCD_VALUES || [], AREAS = window.LCD_AREAS || [];
