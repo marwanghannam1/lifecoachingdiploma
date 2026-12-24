@@ -19,6 +19,7 @@
 }
 .m1 { --c: var(--sun); --c-ink: #7a5200; } .m2 { --c: var(--pink); --c-ink: #b0174f; } .m3 { --c: var(--teal); --c-ink: #006b63; }
 .m4 { --c: var(--cobalt); --c-ink: #2238c4; } .m5 { --c: var(--violet); --c-ink: #5b2fc9; }
+.m6 { --c: var(--ink); --c-ink: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 84px; }
