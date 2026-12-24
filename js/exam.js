@@ -1,4 +1,4 @@
-// Exam page: the start button, the 60 minute countdown, and answers saved in the student's own browser.
+// Exam page: start screen, "are you ready?" screen (its button starts the clock), the 60 minute countdown, and answers saved in the student's own browser.
 // When the time is up nothing is sent or locked: the bar turns red and asks the student to finish and submit.
 (() => {
   const form = document.getElementById("exam-form"), bar = document.querySelector(".exam-bar");
@@ -39,16 +39,27 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && tick) show(); });
   document.addEventListener("form-sent", () => { clearInterval(tick); tick = 0; state = {}; forget(); root.classList.remove("exam-on"); root.classList.add("exam-sent"); });
 
+  // The "are you ready?" screen has its own address (#ready), so the phone's back button returns to the start screen.
+  const top = (sel) => { window.scrollTo({ top: 0, behavior: "instant" }); $(sel)?.focus({ preventScroll: true }); };
+  const screen = () => root.classList.toggle("exam-ready", location.hash === "#ready" && !state.start && !root.classList.contains("exam-sent"));
+  $(".exam-next").addEventListener("click", () => {
+    history.pushState(null, "", "#ready"); screen(); top("#ready-title");
+    // A double tap on Continue must not also press the button that starts the clock.
+    const go = $(".exam-start"); go.disabled = true; setTimeout(() => { go.disabled = false; }, 700);
+  });
+  $(".exam-back").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); screen(); top(".exam-intro h1"); });
+  window.addEventListener("popstate", screen);
+
   $(".exam-start").addEventListener("click", () => {
     const old = read();
     state = running(old) ? old : { start: Date.now(), answers: old.answers };
     write(); run();
-    window.scrollTo({ top: 0, behavior: "instant" });
-    $("#exam-title").focus({ preventScroll: true });
+    history.replaceState(null, "", location.pathname + location.search);
+    screen(); top("#exam-title");
   });
   $(".exam-clear").addEventListener("click", () => { forget(); again.hidden = true; });
 
   state = read();
   if (running(state)) run();
-  else { again.hidden = !Object.keys(state.answers || {}).length; state = {}; }
+  else { again.hidden = !Object.keys(state.answers || {}).length; state = {}; screen(); }
 })();
