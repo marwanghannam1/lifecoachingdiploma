@@ -56,7 +56,7 @@
   };
   const failed = () => {
     busy(false);
-    say('Sorry, that did not send. Your answers are still here: please check your internet and try again, or email <a href="mailto:info@haqacademyhub.com">info@haqacademyhub.com</a>.');
+    say('Sorry, that did not send. Your answers are still here: please check your internet and try again, or email <a href="mailto:info@lifecoachingdiploma.com">info@lifecoachingdiploma.com</a>.');
   };
 
   form.addEventListener("submit", (e) => {

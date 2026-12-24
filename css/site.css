@@ -233,6 +233,7 @@ section.alt { background: var(--sky); }
 .recog-logos a + a img { height: 50px; }
 .foot-recog a { flex: none; display: block; }
 .foot-recog { flex-wrap: wrap; }
+.foot-mail a { display: inline-block; padding: 10px 0; font-weight: 700; white-space: nowrap; }
 .foot-recog img { width: 96px; }
 @media (max-width: 47.99rem) { .foot-recog span { flex-basis: 100%; } }
 
