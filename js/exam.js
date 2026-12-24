@@ -140,7 +140,7 @@
     show();
   };
   const resume = () => { if (over(state) || state.locked || state.tried) timeUp(); else run(); };
-  form.addEventListener("input", () => { if (tick) save(); });
+  form.addEventListener("input", () => { if (tick) save(); if (tick) show(); });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     if (tick) show(); else if (root.classList.contains("exam-locked")) deliver();
