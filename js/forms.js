@@ -50,6 +50,7 @@
   const sent = () => {
     const s = document.querySelector(".fsent");
     form.hidden = true; s.hidden = false;
+    document.dispatchEvent(new Event("form-sent"));   // exam.js stops the clock
     document.querySelectorAll(".form-intro").forEach((x) => { x.hidden = true; });
     s.scrollIntoView({ block: "start" }); s.focus({ preventScroll: true });
   };
