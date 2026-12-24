@@ -1,6 +1,6 @@
 // Waiting list, exam and feedback forms: checks the answers, then sends them to Google Forms.
 (() => {
-  const form = document.querySelector(".sform");
+  const form = document.querySelector("form.sform");
   if (!form) return;
   const btn = form.querySelector(".send"), label = btn.textContent, status = form.querySelector(".fstatus");
   const isExam = form.id === "exam-form", isFeedback = form.id === "feedback-form";
@@ -21,6 +21,7 @@
     const c = f.querySelector(".inp");
     if (c) c.setAttribute("aria-invalid", String(on));
   };
+  window.lcdForms = { wrong, mark };   // also used by exam.js
   const say = (text) => { status.classList.toggle("is-error", !!text); status.innerHTML = text; };
   const busy = (on) => { btn.disabled = on; btn.textContent = on ? "Sending…" : label; };
 
@@ -50,7 +51,6 @@
   const sent = () => {
     const s = document.querySelector(".fsent");
     form.hidden = true; s.hidden = false;
-    document.dispatchEvent(new Event("form-sent"));   // exam.js stops the clock
     document.querySelectorAll(".form-intro").forEach((x) => { x.hidden = true; });
     s.scrollIntoView({ block: "start" }); s.focus({ preventScroll: true });
   };
@@ -70,17 +70,11 @@
       return;
     }
     if (isFeedback && !answers().size) { e.preventDefault(); say("Please answer at least one question first."); return; }
-    if (form.querySelector(".hp input").value) { e.preventDefault(); sent(); return; }   // a robot: send nothing
+    if (!isExam && form.querySelector(".hp input").value) { e.preventDefault(); sent(); return; }   // a robot: send nothing
     if (!navigator.onLine) { e.preventDefault(); failed(); return; }
     busy(true);
-    if (isExam) {
-      // The exam is sent into the frame below it, where Google shows the "View score" button.
-      const frame = document.querySelector("iframe[name=exam-result]");
-      const slow = setTimeout(failed, 25000);
-      frame.addEventListener("load", () => { clearTimeout(slow); sent(); }, { once: true });
-      return;
-    }
     e.preventDefault();
+    if (isExam) { document.dispatchEvent(new CustomEvent("exam-submit", { detail: { failed } })); return; }   // exam.js sends it
     const stop = new AbortController(), slow = setTimeout(() => stop.abort(), 25000);
     fetch(form.action, { method: "POST", mode: "no-cors", credentials: "omit", body: answers(), signal: stop.signal })
       .then(sent, failed).finally(() => clearTimeout(slow));
